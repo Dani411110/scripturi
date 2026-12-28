@@ -1,4 +1,4 @@
-const C="scripturi-ed4597a722",F=["./","manifest.webmanifest","icon-192.png","icon-512.png","demo/"];
+const C="scripturi-48897e8c6b",F=["./","manifest.webmanifest","icon-192.png","icon-512.png","demo/"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("scripturi-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Întâi rețeaua, ca să vezi mereu ultima versiune; fără semnal, copia salvată.
