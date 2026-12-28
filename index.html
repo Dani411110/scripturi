@@ -298,7 +298,8 @@ async function treaz(){try{if(!lacat||lacat.released)lacat=await navigator.wakeL
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(tele)$("#fp").click()}else if(FM.open)treaz()});
 /* ---------- pornire ---------- */
 const hs=location.hash.slice(1);if(/^[vns]\d\d$/.test(hs)&&ID.has(hs))sec=hs[0]==="v"?"toate":"arhiva";
-desen();if(ID.has(hs))document.getElementById(hs)?.scrollIntoView();
+const antet=()=>document.documentElement.style.scrollPaddingTop=$(".sus").offsetHeight+4+"px";new ResizeObserver(antet).observe($(".sus"));
+desen();antet();if(ID.has(hs))document.getElementById(hs)?.scrollIntoView();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.__t={importa,stare:()=>JSON.parse(JSON.stringify(Z))};
 })();
